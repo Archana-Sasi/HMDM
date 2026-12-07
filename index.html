@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f7fb" />
+  <title>ASCENT MDM · Reports</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar"><button class="mobile-menu" id="menuButton" aria-label="Open navigation">☰</button><a class="header-brand" href="#dashboard"><img src="https://aedindia.com/assets/images/new-logo1.png" alt="Ascent logo" /><span>ASCENT <b>MDM</b></span></a><span class="header-separator"></span><div class="breadcrumbs">Workspace <span>/</span> <b id="currentPageName">Dashboard</b></div><div class="top-actions"><button class="icon-button" aria-label="Search">⌕</button><button class="icon-button notification" aria-label="Notifications">♧<i></i></button><span class="top-divider"></span><span class="top-avatar">U</span></div></header>
+    <aside class="sidebar" id="sidebar" aria-label="Application navigation">
+      <nav class="rail-nav" aria-label="Main navigation">
+        <a class="rail-link active" href="#dashboard" data-page="dashboard"><span class="rail-icon">▤</span><span>Dashboard</span></a>
+        <a class="rail-link" href="#management" data-page="management"><span class="rail-icon">⚙</span><span>Management</span></a>
+        <a class="rail-link" href="#inventory" data-page="inventory"><span class="rail-icon">◇</span><span>Inventory</span></a>
+        <a class="rail-link" href="#enrollment" data-page="enrollment"><span class="rail-icon">▣</span><span>Enrollment</span></a>
+        <a class="rail-link" href="#reports" data-page="reports"><span class="rail-icon">▥</span><span>Reports</span></a>
+        <a class="rail-link" href="#settings" data-page="settings"><span class="rail-icon">⚙</span><span>Settings</span></a>
+        <a class="rail-link" href="#audit" data-page="audit"><span class="rail-icon">▤</span><span>Audit</span></a>
+      </nav>
+      <div class="rail-footer"><span class="rail-user">U</span><span class="rail-user-label">Account</span></div>
+    </aside>
+    <main class="main-content">
+      <div id="featureView" class="feature-view" aria-live="polite"></div>
+      <div id="reportsPage" hidden></div>
+    </main>
+  </div>
+  <div class="toast" id="toast"><span>✓</span><div><b>Report submitted</b><small>Your device inventory report is ready.</small></div><button id="toastClose">×</button></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
