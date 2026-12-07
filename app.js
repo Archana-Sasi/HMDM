@@ -1,5 +1,5 @@
 import { renderDashboard } from './features/dashboard.js';
-import { renderManagement } from './features/management.js';
+import { renderManagement, renderGroupsDevices } from './features/management.js';
 import { renderInventory } from './features/inventory.js';
 import { renderEnrollment } from './features/enrollment.js';
 import { renderSettings } from './features/settings.js';
@@ -50,8 +50,41 @@ function wireFeaturePage(page) {
     item.classList.add('selected');
     item.setAttribute('aria-current', 'page');
     const section = item.dataset.managementSection;
-    document.getElementById('managementContent').innerHTML = `<section class="feature-panel"><div class="feature-panel-heading"><div><h2>${section}</h2><p>Manage ${section.toLowerCase()} for your organization</p></div><button class="feature-secondary" data-feature-action="Add ${section}">Add new</button></div><div class="empty-state">${section} settings and records will appear here as your organization is configured.</div></section>`;
+    document.getElementById('managementContent').innerHTML = section === 'Groups & Devices'
+      ? renderGroupsDevices()
+      : `<section class="feature-panel"><div class="feature-panel-heading"><div><h2>${section}</h2><p>Manage ${section.toLowerCase()} for your organization</p></div><button class="feature-secondary" data-feature-action="Add ${section}">Add new</button></div><div class="empty-state">${section} settings and records will appear here as your organization is configured.</div></section>`;
   }));
+  if (page === 'management') document.getElementById('managementContent').addEventListener('click', event => {
+    const tab = event.target.closest('[data-groups-tab]');
+    if (tab) {
+      document.getElementById('managementContent').innerHTML = renderGroupsDevices(tab.dataset.groupsTab);
+      return;
+    }
+    const searchToggle = event.target.closest('.groups-search-toggle');
+    if (searchToggle) {
+      const search = document.querySelector('.groups-search');
+      search.hidden = false;
+      search.focus();
+      return;
+    }
+    const action = event.target.closest('[data-group-action]');
+    if (action?.dataset.groupAction === 'Create Group') {
+      const name = window.prompt('Enter a name for the new group:')?.trim();
+      if (!name) return;
+      const groups = JSON.parse(localStorage.getItem('ascent-management-groups') || '[]');
+      if (groups.some(group => group.name.toLowerCase() === name.toLowerCase())) return showToast('Group already exists', 'Choose a different group name.');
+      groups.push({ name, modifiedBy: 'You', modifiedAt: new Date().toISOString(), profileCount: 0, appsCount: 0, contentCount: 0, members: 0, category: 'Static' });
+      localStorage.setItem('ascent-management-groups', JSON.stringify(groups));
+      document.getElementById('managementContent').innerHTML = renderGroupsDevices('Groups');
+      return showToast('Group created', `${name} was added to your groups.`);
+    }
+    if (action) showToast(action.dataset.groupAction, 'This action is ready to be connected to your management service.');
+  });
+  if (page === 'management') document.getElementById('managementContent').addEventListener('input', event => {
+    if (!event.target.matches('.groups-search')) return;
+    const value = event.target.value.toLowerCase();
+    document.querySelectorAll('.groups-table tbody tr').forEach(row => { row.hidden = !row.textContent.toLowerCase().includes(value); });
+  });
   if (page === 'inventory') {
     const search = document.getElementById('inventorySearch');
     search?.addEventListener('input', () => {
